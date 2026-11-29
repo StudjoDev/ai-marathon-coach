@@ -41,8 +41,8 @@ const raw: Record<string, { label: string; items: RawCertificate[] }> = {
   "garmin-run-2026-taipei-5k": {
     label: "Garmin Run",
     items: [
-      { bib: "51596", name: "許仁杰", netTime: "31:54", gunTime: "33:45" },
-      { bib: "51511", name: "陳惠欣", netTime: "30:26", gunTime: "32:16" }
+      { bib: "51596", name: "許仁杰", netTime: "31:54", gunTime: "33:45", ext: "jpg" },
+      { bib: "51511", name: "陳惠欣", netTime: "30:26", gunTime: "32:16", ext: "jpg" }
     ]
   },
   "marie-claire-pink-run-2026-10k": {
