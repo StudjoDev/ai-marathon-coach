@@ -163,7 +163,7 @@ export function PhotoGallery({ race, initialPhoto }: { race: Race; initialPhoto?
 
       {set ? (
         <p className="px-5 pb-[calc(env(safe-area-inset-bottom)+40px)] pt-6 text-[13px] leading-relaxed text-muted">
-          照片來自 {set.siteNames.join("、")}，依號碼布搜尋。預覽圖有浮水印，原圖需到平台購買。
+          照片來自 {set.siteNames.join("、")}，依號碼布搜尋。平台預覽圖保留浮水印，原圖需到平台購買。
         </p>
       ) : null}
 

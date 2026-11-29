@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 type RawSite = { name: string; img: string; buy: string; buyMaybe?: string; note?: string };
-/** 照片可提供單張購買網址。未提供時使用平台的號碼布搜尋。 */
+/** 路徑以 / 開頭時從本站讀取。照片可另提供單張購買網址。 */
 type RawPhoto = [
   site: string,
   bib: string,
@@ -64,7 +64,7 @@ function normalize(raw: RawSet): PhotoSet {
         bib,
         owner: owner || "未具名攝影師",
         time,
-        src: info.img + path,
+        src: path.startsWith("/") ? import.meta.env.BASE_URL + path.slice(1) : info.img + path,
         exact: exact === 1,
         price: price ?? undefined,
         buyUrl: buyUrl ?? template.replace("{bib}", encodeURIComponent(bib)),
