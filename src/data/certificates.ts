@@ -7,12 +7,14 @@ export type Certificate = {
   name: string;
   /** 證書上的個人（晶片）成績 */
   netTime: string;
-  previewUrl: string;
-  fileUrl: string;
-  downloadName: string;
+  /** 大會（鳴槍）成績，只有成績、還沒有證書圖時顯示 */
+  gunTime?: string;
+  /** 還沒拿到證書圖檔時為 undefined，頁面只顯示成績 */
+  image?: { previewUrl: string; fileUrl: string; downloadName: string };
 };
 
-type RawCertificate = { id?: string; bib?: string; name: string; netTime: string; ext: "png" | "jpg" };
+/** ext 留空表示證書還沒出，先放成績 */
+type RawCertificate = { id?: string; bib?: string; name: string; netTime: string; gunTime?: string; ext?: "png" | "jpg" };
 
 const raw: Record<string, { label: string; items: RawCertificate[] }> = {
   "banqiao-marathon-2026-half": {
@@ -36,6 +38,13 @@ const raw: Record<string, { label: string; items: RawCertificate[] }> = {
       { bib: "60007", name: "陳惠欣", netTime: "1:09:28", ext: "jpg" }
     ]
   },
+  "garmin-run-2026-taipei-5k": {
+    label: "Garmin Run",
+    items: [
+      { bib: "51596", name: "許仁杰", netTime: "31:54", gunTime: "33:45" },
+      { bib: "51511", name: "陳惠欣", netTime: "30:26", gunTime: "32:16" }
+    ]
+  },
   "marie-claire-pink-run-2026-10k": {
     label: "裙襬澎澎Run",
     items: [
@@ -56,9 +65,14 @@ export function getCertificates(raceId: string): Certificate[] {
       bib: item.bib,
       name: item.name,
       netTime: item.netTime,
-      previewUrl: `${dir}${id}-preview.jpg`,
-      fileUrl: `${dir}${id}.${item.ext}`,
-      downloadName: `${set.label}-完賽證書-${item.bib ?? item.name}.${item.ext}`
+      gunTime: item.gunTime,
+      image: item.ext
+        ? {
+            previewUrl: `${dir}${id}-preview.jpg`,
+            fileUrl: `${dir}${id}.${item.ext}`,
+            downloadName: `${set.label}-完賽證書-${item.bib ?? item.name}.${item.ext}`
+          }
+        : undefined
     };
   });
 }
