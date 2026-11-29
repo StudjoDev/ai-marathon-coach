@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
 
 type RawSite = { name: string; img: string; buy: string; buyMaybe?: string; note?: string };
-/** [平台, 號碼布, 照片 id, 攝影師, 拍攝時間, 圖片路徑, 確定辨識(1/0), 原圖價格] */
-type RawPhoto = [string, string, string, string, string, string, number, number | null];
+/** 照片可提供單張購買網址。未提供時使用平台的號碼布搜尋。 */
+type RawPhoto = [
+  site: string,
+  bib: string,
+  id: string,
+  owner: string,
+  time: string,
+  path: string,
+  exact: number,
+  price: number | null,
+  buyUrl?: string
+];
 type RawSet = { sites: Record<string, RawSite>; photos: RawPhoto[]; source: string };
 
 export type Photo = {
@@ -45,7 +55,7 @@ function timeSortKey(time: string) {
 
 function normalize(raw: RawSet): PhotoSet {
   const photos = raw.photos
-    .map(([site, bib, id, owner, time, path, exact, price]): Photo => {
+    .map(([site, bib, id, owner, time, path, exact, price, buyUrl]): Photo => {
       const info = raw.sites[site];
       const template = !exact && info.buyMaybe ? info.buyMaybe : info.buy;
       return {
@@ -57,7 +67,7 @@ function normalize(raw: RawSet): PhotoSet {
         src: info.img + path,
         exact: exact === 1,
         price: price ?? undefined,
-        buyUrl: template.replace("{bib}", encodeURIComponent(bib)),
+        buyUrl: buyUrl ?? template.replace("{bib}", encodeURIComponent(bib)),
         buyNote: info.note
       };
     })
