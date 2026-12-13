@@ -38,6 +38,13 @@ const raw: Record<string, { label: string; items: RawCertificate[] }> = {
       { bib: "60007", name: "陳惠欣", netTime: "1:09:28", ext: "jpg" }
     ]
   },
+  "sportaiwan-thanksgiving-2026-10k": {
+    label: "SporTaiwan 感恩馬",
+    items: [
+      { bib: "10184", name: "許仁杰", netTime: "1:48:45.16", gunTime: "1:49:03.41", ext: "png" },
+      { bib: "10182", name: "陳惠欣", netTime: "1:48:42.79", gunTime: "1:49:00.59", ext: "png" }
+    ]
+  },
   "garmin-run-2026-taipei-5k": {
     label: "Garmin Run",
     items: [

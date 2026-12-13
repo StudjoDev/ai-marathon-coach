@@ -3,6 +3,8 @@ import { href } from "../router";
 import type { Race, RaceResult } from "../types";
 import { formatHeroDistance, slashDate, weekdayLabel } from "../utils/raceUtils";
 import { BigDistance, Eyebrow, Hero, Page, TopBar, cn, textAreaClass } from "./ui";
+import { hasPhotos } from "../data/photos";
+import { getCertificates } from "../data/certificates";
 import { CertificateSection } from "./CertificateSection";
 import { PhotoPreview } from "./PhotoPreview";
 
@@ -131,6 +133,8 @@ function ReadOnlyRecord({ race }: { race: Race }) {
             {entry.result === "finished" ? entry.finishTime || "—" : resultLabel}
           </p>
         </>
+      ) : getCertificates(race.id).length > 0 ? null : hasPhotos(race.id) ? (
+        <p className="text-[15px] text-muted">已完賽，成績待補。</p>
       ) : (
         <p className="text-[15px] text-muted">還沒有填寫完賽紀錄。</p>
       )}
