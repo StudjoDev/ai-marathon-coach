@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { getCertificates } from "../data/certificates";
 import { usePhotos } from "../data/photos";
 import { href } from "../router";
 
@@ -8,28 +7,7 @@ const PREVIEW_COUNT = 5;
 /** 完賽紀錄頁的照片區：前幾張縮圖＋看全部 */
 export function PhotoPreview({ raceId }: { raceId: string }) {
   const set = usePhotos(raceId);
-  if (set === null) {
-    if (raceId !== "sportaiwan-thanksgiving-2026-10k") return null;
-    return (
-      <section aria-labelledby="photos-title" className="mt-9">
-        <h2 id="photos-title" className="text-xl font-black">賽事照片</h2>
-        <p className="mt-1.5 text-[13px] text-muted">本站尚未收錄照片，可用號碼布到 Goodshot 查詢。</p>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          {getCertificates(raceId).map(({ bib, name }) => (
-            <a
-              key={bib}
-              href={`https://goodshot.com.tw/findPhotos?searchText=${bib}&competitionId=521`}
-              target="_blank"
-              rel="noreferrer"
-              className="focus-ring flex min-h-11 items-center justify-center rounded-full bg-soft text-[14px] font-bold text-accent-ink"
-            >
-              {name} #{bib}
-            </a>
-          ))}
-        </div>
-      </section>
-    );
-  }
+  if (set === null) return null;
 
   const preview = set ? [...set.photos.filter((p) => p.exact), ...set.photos.filter((p) => !p.exact)].slice(0, PREVIEW_COUNT) : [];
   const rest = set ? set.photos.length - preview.length : 0;

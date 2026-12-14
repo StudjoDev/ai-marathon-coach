@@ -4,7 +4,7 @@ type RawSite = { name: string; img: string; buy: string; buyMaybe?: string; note
 /** 路徑以 / 開頭時從本站讀取。照片可另提供單張購買網址。 */
 type RawPhoto = [
   site: string,
-  bib: string,
+  bib: string | string[],
   id: string,
   owner: string,
   time: string,
@@ -18,7 +18,7 @@ type RawSet = { sites: Record<string, RawSite>; photos: RawPhoto[]; source: stri
 export type Photo = {
   key: string;
   siteName: string;
-  bib: string;
+  bibs: string[];
   owner: string;
   time: string;
   src: string;
@@ -57,17 +57,18 @@ function normalize(raw: RawSet): PhotoSet {
   const photos = raw.photos
     .map(([site, bib, id, owner, time, path, exact, price, buyUrl]): Photo => {
       const info = raw.sites[site];
+      const bibs = Array.isArray(bib) ? bib : [bib];
       const template = !exact && info.buyMaybe ? info.buyMaybe : info.buy;
       return {
         key: `${site}${id}`,
         siteName: info.name,
-        bib,
+        bibs,
         owner: owner || "未具名攝影師",
         time,
         src: path.startsWith("/") ? import.meta.env.BASE_URL + path.slice(1) : info.img + path,
         exact: exact === 1,
         price: price ?? undefined,
-        buyUrl: buyUrl ?? template.replace("{bib}", encodeURIComponent(bib)),
+        buyUrl: buyUrl ?? template.replace("{bib}", encodeURIComponent(bibs[0])),
         buyNote: info.note
       };
     })
@@ -75,7 +76,7 @@ function normalize(raw: RawSet): PhotoSet {
 
   return {
     photos,
-    bibs: [...new Set(photos.map((photo) => photo.bib))].sort(),
+    bibs: [...new Set(photos.flatMap((photo) => photo.bibs))].sort(),
     siteNames: [...new Set(photos.map((photo) => photo.siteName))],
     exactCount: photos.filter((photo) => photo.exact).length,
     maybeCount: photos.filter((photo) => !photo.exact).length

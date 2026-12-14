@@ -27,7 +27,7 @@ export function PhotoGallery({ race, initialPhoto }: { race: Race; initialPhoto?
     if (!set) return [];
     return set.photos.filter(
       (photo) =>
-        (bib === "all" || photo.bib === bib) &&
+        (bib === "all" || photo.bibs.includes(bib)) &&
         (match === "all" || (match === "exact" ? photo.exact : !photo.exact))
     );
   }, [set, bib, match]);
@@ -181,7 +181,7 @@ export function PhotoGallery({ race, initialPhoto }: { race: Race; initialPhoto?
 
 function countFor(photos: Photo[], bib: string, match: MatchFilter) {
   return photos.filter(
-    (photo) => (bib === "all" || photo.bib === bib) && (match === "all" || (match === "exact" ? photo.exact : !photo.exact))
+    (photo) => (bib === "all" || photo.bibs.includes(bib)) && (match === "all" || (match === "exact" ? photo.exact : !photo.exact))
   ).length;
 }
 

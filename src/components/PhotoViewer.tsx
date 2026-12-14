@@ -134,7 +134,7 @@ export function PhotoViewer({
           </div>
           <div className="min-w-0">
             <dt className="text-xs text-muted-dark">號碼布</dt>
-            <dd className="mt-0.5 font-display text-[28px] font-bold tabular-nums">{photo.bib}</dd>
+            <dd className="mt-0.5 font-display text-[28px] font-bold tabular-nums">{photo.bibs.map((bib) => <span key={bib} className="block">{bib}</span>)}</dd>
           </div>
           {photo.price ? (
             <div className="min-w-0">
